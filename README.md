@@ -1,46 +1,64 @@
 # CODECRAFT_DS_01
-Data visualization project analyzing World Bank population data using Python, Pandas, and Matplotlib to create bar charts and histograms for exploring population distributions and trends.
-# 📊 Population Data Visualization
+# Population Distribution Analysis (World Bank, 2022)
 
-A data visualization project that analyzes and visualizes **population data** using the **World Bank Population, Total (SP.POP.TOTL)** dataset. The project demonstrates how categorical or continuous data can be transformed into clear and meaningful visual representations using **bar charts and histograms**.
+## Overview
+This project explores how population is distributed across countries worldwide using official World Bank data. It includes two visualizations — a bar chart of the most populous countries and a histogram showing the overall shape of the global population distribution — along with the data cleaning process required to get there.
 
-## 🚀 Project Overview
+## Data Source
+World Bank — Population, Total (Indicator: `SP.POP.TOTL`)
+https://data.worldbank.org/indicator/SP.POP.TOTL
 
-The objective of this project is to explore population data and create visualizations that make population distribution and trends easier to understand. The analysis focuses on converting raw World Bank data into informative graphical representations.
+SOURCE CODE= "C:\Users\sunil\Downloads\JUPYTER SOURCE CODE.ipynb"
 
-## 📈 Features
+Raw file used: `API_SP.POP.TOTL_DS2_en_excel_v2_33073.csv`
 
-* 📊 Create **bar charts** to visualize categorical population data
-* 📉 Generate **histograms** to analyze population distribution
-* 🌍 Analyze population data sourced from the **World Bank**
-* 🧹 Perform basic data cleaning and preprocessing
-* 🔎 Identify population distribution patterns and variations
-* 📌 Present complex numerical data through easy-to-understand visualizations
+## Process
 
-## 🛠️ Technologies Used
+1. **Loaded the raw CSV** — handled World Bank's metadata header rows (`skiprows=3`) and confirmed structure with `df.columns.tolist()`.
+2. **Reshaped the data** — extracted a single year (2022) from the wide year-by-year column format.
+3. **Cleaned the data** — removed non-country aggregates (e.g. *"World"*, *"Middle East, North Africa, Afghanistan & Pakistan"*, income-group classifications) that were mixed in with real countries. Filtering was done using official World Bank aggregate codes rather than country names, since name-matching missed several regional groupings.
+4. **Built a bar chart** of the 15 most populous countries.
+5. **Built a histogram** of population across all 217 countries.
+6. **Diagnosed a skew problem** — an initial linear-scale histogram was dominated entirely by two outliers (China and India), crushing the rest of the distribution into a single bar. Switched to a **log scale** to reveal the actual underlying distribution shape.
+7. **Polished both charts** — added value labels, formatted axis ticks (e.g. "10M", "100K"), and cited the data source directly on each chart.
 
-* **Python**
-* **Pandas** — Data loading, cleaning, and manipulation
-* **Matplotlib** — Data visualization and chart generation
-* **World Bank Open Data** — Population dataset
-* **Jupyter Notebook** — Data analysis and visualization
+## Key Findings
 
-## 📂 Dataset
+- Global population is **heavily right-skewed**: a small number of countries (China, India) hold a disproportionate share of the world's population, while most countries cluster far below them.
+- The **median** country population (~10M) is far lower than the **mean** (~45M) — a clear signal of skew, since a few extremely large countries pull the average upward while most countries remain small to mid-sized.
+- On a log scale, the distribution takes a roughly **log-normal shape**, peaking in the tens-of-millions range, with a long tail extending toward the two outliers at over a billion people each.
+- A small cluster of very low-population entries (under 100K) represents tiny nations and territories (e.g. Pacific island states), visible only once the log transform is applied.
 
-The project uses the World Bank indicator:
+## Charts
 
-**Population, Total — `SP.POP.TOTL`**
+### Top 15 Most Populous Countries
+![Bar Chart](outputs/bar_chart_top15_population.png)
 
-The dataset provides population statistics that can be analyzed across countries and years.
+### Distribution of Country Population Sizes
+![Histogram](outputs/histogram_population_distribution.png)
 
-## 🎯 Project Objective
+## Tools
+- Python
+- pandas
+- matplotlib
+- numpy
 
-The main objective is to demonstrate practical **data analysis and visualization skills** by transforming population data into meaningful charts. The project highlights the ability to work with real-world datasets, preprocess data, and communicate insights through effective visualizations.
+## Project Structure
+```
+population-distribution-analysis/
+│
+├── README.md
+├── notebook.ipynb
+├── data/
+│   └── API_SP.POP.TOTL_DS2_en_excel_v2_33073.csv
+├── outputs/
+│   ├── bar_chart_top15_population.png
+│   └── histogram_population_distribution.png
+└── population_2022_cleaned.csv
+```
 
-## 💡 Key Skills Demonstrated
-
-**Data Analysis • Data Visualization • Python • Pandas • Matplotlib • Data Cleaning • Exploratory Data Analysis (EDA) • Statistical Visualization • World Bank Dataset • Data Interpretation**
-
-## 📌 Learning Outcome
-
-This project provides hands-on experience in working with real-world datasets and demonstrates how appropriate visualizations such as **bar charts and histograms** can be used to identify patterns, distributions, and differences within population data.
+## How to Run
+```bash
+pip install pandas matplotlib numpy
+jupyter notebook notebook.ipynb
+```
