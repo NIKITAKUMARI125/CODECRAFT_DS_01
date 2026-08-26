@@ -32,10 +32,10 @@ Raw file used: `API_SP.POP.TOTL_DS2_en_excel_v2_33073.csv`
 ## Charts
 
 ### Top 15 Most Populous Countries
-![Bar Chart](outputs/bar_chart_top15_population.png)
+<img width="1976" height="1443" alt="my_bar_chart" src="https://github.com/user-attachments/assets/9af2a06d-cfef-48db-9fa9-66a67fa8308f" />
 
 ### Distribution of Country Population Sizes
-![Histogram](outputs/histogram_population_distribution.png)
+<img width="1979" height="1239" alt="my_histogram" src="https://github.com/user-attachments/assets/7f7ea98e-db2f-4a05-bdb4-c5981c0fb583" />
 
 ## Tools
 - Python
